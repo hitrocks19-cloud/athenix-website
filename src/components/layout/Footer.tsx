@@ -2,7 +2,7 @@ import Link from "next/link";
 import { primaryNav, consultancyNav } from "@/content/nav";
 import { images } from "@/content/images";
 import { companyInfo } from "@/content/company";
-import { contactDetails, showPhoneAndAddress } from "@/content/contactDetails";
+import { contactDetails, showPhone } from "@/content/contactDetails";
 import SmartImage from "@/components/ui/SmartImage";
 
 export default function Footer() {
@@ -24,7 +24,7 @@ export default function Footer() {
                   {companyInfo.email}
                 </a>
               </li>
-              {showPhoneAndAddress ? (
+              {showPhone ? (
                 <li>
                   <a href={contactDetails.phoneHref} className="hover:text-white">
                     {contactDetails.phone}
@@ -122,7 +122,7 @@ export default function Footer() {
 
         <div className="mt-10 flex flex-wrap items-center justify-center gap-x-8 gap-y-5 border-t border-white/10 pt-6 text-xs text-white/40 lg:justify-between">
           <p>© {new Date().getFullYear()} Athenix. All rights reserved.</p>
-          <p>Athenix Learning (Proprietor: {companyInfo.proprietor}) · Athenix Consultancy · Thane, Maharashtra</p>
+          <p>Athenix Learning · Athenix Consultancy · Thane, Maharashtra</p>
           <div className="flex shrink-0 items-center gap-4">
             <a
               href="https://elevenlabs.io/startup-grants"

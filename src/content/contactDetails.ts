@@ -5,11 +5,12 @@
  * and anything in it is downloaded by every visitor. Import this file only from
  * server components (pages, footer, policy text), never from "use client" files.
  *
- * Temporary switch: while `showPhoneAndAddress` is false the number and address
- * are hidden everywhere (footer, contact page, business details, policy text
- * and search-engine data). Set it to true to show them again.
+ * Temporary switches (set to true to show the real details again):
+ *   showPhone        the phone number
+ *   showFullAddress  the full street address. While false, the site shows just "Thane".
  */
-export const showPhoneAndAddress = false;
+export const showPhone = false;
+export const showFullAddress = false;
 
 export const contactDetails = {
   phone: "+91 86900 27191",
@@ -21,3 +22,8 @@ export const contactDetails = {
     line3: "Thane – 400605, Maharashtra, India",
   },
 };
+
+/** The address as it is shown on the site right now. */
+export const addressText = showFullAddress
+  ? `${contactDetails.address.line1} ${contactDetails.address.line2} ${contactDetails.address.line3}`
+  : "Thane";

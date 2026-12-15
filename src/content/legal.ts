@@ -1,10 +1,8 @@
-import { contactDetails, showPhoneAndAddress } from "@/content/contactDetails";
+import { addressText, contactDetails, showPhone } from "@/content/contactDetails";
 
-const grievancePhone = showPhoneAndAddress ? ` Phone: ${contactDetails.grievancePhone}.` : "";
-const grievanceAddress = showPhoneAndAddress
-  ? ` Address: ${contactDetails.address.line1} ${contactDetails.address.line2} ${contactDetails.address.line3}.`
-  : "";
-const callUs = showPhoneAndAddress ? ` or call ${contactDetails.phone}` : "";
+const grievancePhone = showPhone ? ` Phone: ${contactDetails.grievancePhone}.` : "";
+const grievanceAddress = ` Address: ${addressText}.`;
+const callUs = showPhone ? ` or call ${contactDetails.phone}` : "";
 
 export type LegalSection = {
   heading: string;

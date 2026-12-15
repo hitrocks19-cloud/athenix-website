@@ -1,5 +1,5 @@
 import { companyInfo } from "@/content/company";
-import { contactDetails, showPhoneAndAddress } from "@/content/contactDetails";
+import { addressText, contactDetails, showPhone } from "@/content/contactDetails";
 
 /** Legal business identity, contact and grievance details, shown on the contact and policy pages. */
 export default function BusinessDetails({ lastUpdated }: { lastUpdated?: string }) {
@@ -26,23 +26,19 @@ export default function BusinessDetails({ lastUpdated }: { lastUpdated?: string 
             )
           </dd>
         </div>
-        {showPhoneAndAddress ? (
-          <>
-            <div>
-              <dt className="inline text-white/80">Address: </dt>
-              <dd className="inline">
-                {contactDetails.address.line1} {contactDetails.address.line2} {contactDetails.address.line3}
-              </dd>
-            </div>
-            <div>
-              <dt className="inline text-white/80">Phone: </dt>
-              <dd className="inline">
-                <a href={contactDetails.phoneHref} className="hover:text-white">
-                  {contactDetails.phone}
-                </a>
-              </dd>
-            </div>
-          </>
+        <div>
+          <dt className="inline text-white/80">Address: </dt>
+          <dd className="inline">{addressText}</dd>
+        </div>
+        {showPhone ? (
+          <div>
+            <dt className="inline text-white/80">Phone: </dt>
+            <dd className="inline">
+              <a href={contactDetails.phoneHref} className="hover:text-white">
+                {contactDetails.phone}
+              </a>
+            </dd>
+          </div>
         ) : null}
         <div>
           <dt className="inline text-white/80">Email: </dt>
@@ -63,7 +59,7 @@ export default function BusinessDetails({ lastUpdated }: { lastUpdated?: string 
             <a href={`mailto:${g.email}`} className="hover:text-white">
               {g.email}
             </a>
-            {showPhoneAndAddress ? <> · {contactDetails.grievancePhone}</> : null}. Complaints are acknowledged within 48 hours and resolved within one month.
+            {showPhone ? <> · {contactDetails.grievancePhone}</> : null}. Complaints are acknowledged within 48 hours and resolved within one month.
           </dd>
         </div>
       </dl>
