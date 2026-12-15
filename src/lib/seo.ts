@@ -1,4 +1,5 @@
 import { companyInfo } from "@/content/company";
+import { contactDetails, showPhoneAndAddress } from "@/content/contactDetails";
 import { courses } from "@/content/courses";
 import { faqs } from "@/content/faqs";
 import { siteUrl } from "@/lib/site";
@@ -18,13 +19,17 @@ export function organizationJsonLd() {
     description:
       "Athenix Learning trains individuals and professionals in Data Analytics, Data Science and AI. Athenix Consultancy builds AI and automation solutions for businesses.",
     email: companyInfo.email,
-    address: {
-      "@type": "PostalAddress",
-      addressLocality: "Thane",
-      addressRegion: "Maharashtra",
-      postalCode: "400605",
-      addressCountry: "IN",
-    },
+    ...(showPhoneAndAddress
+      ? {
+          address: {
+            "@type": "PostalAddress",
+            addressLocality: "Thane",
+            addressRegion: "Maharashtra",
+            postalCode: "400605",
+            addressCountry: "IN",
+          },
+        }
+      : {}),
     contactPoint: {
       "@type": "ContactPoint",
       contactType: "customer support",

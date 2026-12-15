@@ -2,6 +2,7 @@ import Link from "next/link";
 import { primaryNav, consultancyNav } from "@/content/nav";
 import { images } from "@/content/images";
 import { companyInfo } from "@/content/company";
+import { contactDetails, showPhoneAndAddress } from "@/content/contactDetails";
 import SmartImage from "@/components/ui/SmartImage";
 
 export default function Footer() {
@@ -23,11 +24,13 @@ export default function Footer() {
                   {companyInfo.email}
                 </a>
               </li>
-              <li>
-                <a href={companyInfo.phoneHref} className="hover:text-white">
-                  {companyInfo.phone}
-                </a>
-              </li>
+              {showPhoneAndAddress ? (
+                <li>
+                  <a href={contactDetails.phoneHref} className="hover:text-white">
+                    {contactDetails.phone}
+                  </a>
+                </li>
+              ) : null}
             </ul>
 
             <div className="mt-5 flex items-center gap-3">

@@ -1,3 +1,11 @@
+import { contactDetails, showPhoneAndAddress } from "@/content/contactDetails";
+
+const grievancePhone = showPhoneAndAddress ? ` Phone: ${contactDetails.grievancePhone}.` : "";
+const grievanceAddress = showPhoneAndAddress
+  ? ` Address: ${contactDetails.address.line1} ${contactDetails.address.line2} ${contactDetails.address.line3}.`
+  : "";
+const callUs = showPhoneAndAddress ? ` or call ${contactDetails.phone}` : "";
+
 export type LegalSection = {
   heading: string;
   body?: string[];
@@ -62,7 +70,7 @@ export const privacyPolicySections: LegalSection[] = [
   {
     heading: "Grievance Officer",
     body: [
-      "For any privacy concern or complaint, contact our Grievance Officer: Hitesh Purohit, Head Trainer and Consultant, Athenix Learning. Email: hiteshpurohit@athenixlearning.com. Phone: +91 86900 27191. Address: 701, Parijat Arcade, Vikram Nagar, Kalwa West, Thane – 400605, Maharashtra, India.",
+      `For any privacy concern or complaint, contact our Grievance Officer: Hitesh Purohit, Head Trainer and Consultant, Athenix Learning. Email: hiteshpurohit@athenixlearning.com.${grievancePhone}${grievanceAddress}`,
       "We acknowledge complaints within 48 hours and aim to resolve them within one month.",
     ],
   },
@@ -148,7 +156,7 @@ export const termsSections: LegalSection[] = [
     heading: "Governing Law & Grievances",
     body: [
       "These terms are governed by the laws of India. Any dispute is subject to the exclusive jurisdiction of the courts at Thane, Maharashtra.",
-      "Grievance Officer: Hitesh Purohit, Head Trainer and Consultant. Email: hiteshpurohit@athenixlearning.com. Phone: +91 86900 27191. Complaints are acknowledged within 48 hours and resolved within one month.",
+      `Grievance Officer: Hitesh Purohit, Head Trainer and Consultant. Email: hiteshpurohit@athenixlearning.com.${grievancePhone} Complaints are acknowledged within 48 hours and resolved within one month.`,
     ],
   },
 ];
@@ -206,7 +214,7 @@ export const refundPolicySections: LegalSection[] = [
   {
     heading: "How to Request a Refund or Cancellation",
     body: [
-      "Email support@athenixlearning.com or call +91 86900 27191 with your registered email or mobile number and the payment reference. Grievances can be raised with our Grievance Officer, Hitesh Purohit (hiteshpurohit@athenixlearning.com).",
+      `Email support@athenixlearning.com${callUs} with your registered email or mobile number and the payment reference. Grievances can be raised with our Grievance Officer, Hitesh Purohit (hiteshpurohit@athenixlearning.com).`,
     ],
   },
   {

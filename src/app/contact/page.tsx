@@ -6,6 +6,7 @@ import { faqJsonLd } from "@/lib/seo";
 import { ButtonLink } from "@/components/ui/Button";
 import { faqs } from "@/content/faqs";
 import { companyInfo } from "@/content/company";
+import { contactDetails, showPhoneAndAddress } from "@/content/contactDetails";
 import BookWebinarButton from "@/components/webinar/BookWebinarButton";
 import BusinessDetails from "@/components/ui/BusinessDetails";
 
@@ -63,13 +64,15 @@ export default function ContactPage() {
               </a>
               .
             </p>
-            <p className="mt-3">
-              Or call{" "}
-              <a href={companyInfo.phoneHref} className="text-flare-400 hover:text-flare-300">
-                {companyInfo.phone}
-              </a>
-              .
-            </p>
+            {showPhoneAndAddress ? (
+              <p className="mt-3">
+                Or call{" "}
+                <a href={contactDetails.phoneHref} className="text-flare-400 hover:text-flare-300">
+                  {contactDetails.phone}
+                </a>
+                .
+              </p>
+            ) : null}
           </div>
           <div className="mx-auto flex justify-center">
             <BusinessDetails />
